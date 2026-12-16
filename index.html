@@ -321,6 +321,417 @@ footer b{color:#fff} footer a{color:var(--green);font-weight:700}
   .term-body{font-size:12px}.term-body p{white-space:normal}
   .nav-github{margin-left:0}
 }
+
+/* ============ 3D STYLE LAYER ============ */
+body{background:
+  radial-gradient(900px 520px at 85% -5%,rgba(0,224,101,.10),transparent 60%),
+  radial-gradient(800px 500px at -10% 32%,rgba(255,197,49,.07),transparent 60%),
+  radial-gradient(900px 560px at 110% 68%,rgba(49,168,255,.07),transparent 60%),
+  var(--bg);background-attachment:fixed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+header.site-nav{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.logo-mark{background:linear-gradient(145deg,#5cff9d,var(--green) 55%,#00994d);box-shadow:0 6px 0 #006b36,0 14px 24px rgba(0,224,101,.35),inset 0 2px 0 rgba(255,255,255,.55);transform:rotate(-5deg);transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.logo:hover .logo-mark{transform:rotate(6deg) translateY(-2px)}
+.nav-github{box-shadow:0 5px 0 #3a4356,0 12px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .18s ease,box-shadow .18s ease}
+.nav-github:hover{transform:translateY(-2px);box-shadow:0 7px 0 #3a4356,0 18px 30px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.7)}
+.nav-github:active{transform:translateY(3px);box-shadow:0 2px 0 #3a4356,0 8px 16px rgba(0,0,0,.45)}
+
+/* Hero 3D scene: floor grid + floating shapes */
+.hero{perspective:1200px}
+.hero-floor{position:absolute;left:-10%;right:-10%;bottom:44px;height:240px;pointer-events:none;z-index:0;opacity:.55;
+  background-image:linear-gradient(rgba(0,224,101,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(0,224,101,.35) 1px,transparent 1px);
+  background-size:52px 52px;transform:rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.scene3d{position:absolute;inset:0;pointer-events:none;z-index:0;--px:0;--py:0}
+.scene3d .shape{position:absolute;display:block;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.scene3d .shape>i{display:block}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+@keyframes floatY2{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+@keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+.s-orb1{top:64px;left:44%;transform:translate(calc(var(--px)*-26px),calc(var(--py)*-18px))}
+.s-orb1>i{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#d8ffe6,#00e065 42%,#00703a 78%,#003d20);box-shadow:0 26px 40px rgba(0,0,0,.55),0 0 44px rgba(0,224,101,.35);animation:floatY2 6s ease-in-out infinite}
+.s-orb2{top:340px;left:2.5%;transform:translate(calc(var(--px)*20px),calc(var(--py)*14px))}
+.s-orb2>i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3cf,#ffc531 45%,#a87600 80%,#5c4200);box-shadow:0 18px 30px rgba(0,0,0,.55),0 0 34px rgba(255,197,49,.3);animation:floatY2 5s ease-in-out -2s infinite}
+.s-orb3{bottom:150px;right:3%;transform:translate(calc(var(--px)*-16px),calc(var(--py)*-12px))}
+.s-orb3>i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe0ec,#ff6b9d 48%,#a11c4e 82%);box-shadow:0 14px 26px rgba(0,0,0,.55);animation:floatY2 4.6s ease-in-out -1s infinite}
+.s-cube{bottom:196px;right:6%;transform:translate(calc(var(--px)*30px),calc(var(--py)*20px))}
+.cube{display:block;width:58px;height:58px;position:relative;transform-style:preserve-3d;animation:cubeSpin 14s linear infinite}
+.cube i{position:absolute;inset:0;border:2px solid rgba(0,224,101,.75);background:rgba(0,224,101,.10);box-shadow:inset 0 0 22px rgba(0,224,101,.25)}
+.cube .f1{transform:translateZ(29px)}.cube .f2{transform:rotateY(180deg) translateZ(29px)}
+.cube .f3{transform:rotateY(90deg) translateZ(29px)}.cube .f4{transform:rotateY(-90deg) translateZ(29px)}
+.cube .f5{transform:rotateX(90deg) translateZ(29px)}.cube .f6{transform:rotateX(-90deg) translateZ(29px)}
+.s-ring{bottom:118px;right:27%;transform:translate(calc(var(--px)*14px),calc(var(--py)*10px))}
+.s-ring>i{width:96px;height:96px;border-radius:50%;border:13px solid #ffc531;box-shadow:0 22px 34px rgba(0,0,0,.5),inset 0 4px 8px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.35);animation:ringSpin 11s linear infinite}
+.s-dia{top:700px;left:2.2%;transform:translate(calc(var(--px)*-20px),calc(var(--py)*-14px))}
+.s-dia>i{width:26px;height:26px;background:linear-gradient(145deg,#9fdcff,#31a8ff 55%,#0b5fa5);box-shadow:0 16px 26px rgba(0,0,0,.5);animation:floatY 5.4s ease-in-out infinite;transform:rotate(45deg)}
+@keyframes diaFloat{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(52deg) translate(-6px,-12px)}}
+.s-dia>i{animation:diaFloat 5.4s ease-in-out infinite}
+@media(max-width:860px){.s-cube{top:26px;bottom:auto;right:6%}.s-orb1{left:auto;right:26%;top:150px}.s-orb1>i{width:48px;height:48px}.scene3d .s-ring,.scene3d .s-dia{display:none}.s-orb2{top:auto;bottom:170px}.hero-floor{height:160px}}
+
+/* Extruded 3D type */
+h1 .name:not(.hl){text-shadow:1px 1px 0 #2a3548,2px 2px 0 #232c3b,3px 3px 0 #1c2330,4px 4px 0 #161c27,5px 5px 0 #10141c,7px 9px 22px rgba(0,0,0,.65)}
+h1 .name.hl{filter:drop-shadow(3px 4px 0 rgba(0,110,55,.55)) drop-shadow(6px 10px 18px rgba(0,0,0,.55))}
+.section-head h2,.cta h2,.board-name{text-shadow:1px 1px 0 #232c3b,2px 2px 0 #1a212e,3px 3px 0 #12161e,5px 7px 16px rgba(0,0,0,.55)}
+.stat b{text-shadow:2px 3px 0 rgba(0,0,0,.55)}
+.avail{box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.role-pills span{box-shadow:0 7px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.role-pills span:hover{transform:translateY(-3px) rotate(-1.5deg)}
+
+/* 3D press buttons */
+.btn{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn-primary{background:linear-gradient(180deg,#3df58c,var(--green) 55%,#00c455);box-shadow:0 7px 0 #00703a,0 20px 36px rgba(0,224,101,.30),inset 0 2px 0 rgba(255,255,255,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 9px 0 #00703a,0 26px 42px rgba(0,224,101,.36),inset 0 2px 0 rgba(255,255,255,.55)}
+.btn-amber{background:linear-gradient(180deg,#ffd95e,var(--amber) 55%,#eda900);box-shadow:0 7px 0 #9c6f00,0 20px 36px rgba(255,197,49,.26),inset 0 2px 0 rgba(255,255,255,.6)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 9px 0 #9c6f00,0 26px 42px rgba(255,197,49,.32),inset 0 2px 0 rgba(255,255,255,.6)}
+.btn-ghost{box-shadow:0 7px 0 #232c3b,0 18px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:0 9px 0 #1d4a2e,0 24px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:active{transform:translateY(5px)}
+.btn-primary:active{box-shadow:0 2px 0 #00703a,0 10px 20px rgba(0,224,101,.3)}
+.btn-amber:active{box-shadow:0 2px 0 #9c6f00,0 10px 20px rgba(255,197,49,.26)}
+.btn-ghost:active{box-shadow:0 2px 0 #232c3b,0 10px 20px rgba(0,0,0,.45)}
+.filter-btn,.gfilter-btn,.lb-btn{box-shadow:0 5px 0 #1a212e,0 12px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s ease,box-shadow .15s ease,color .15s ease,border-color .15s ease}
+.filter-btn:hover,.gfilter-btn:hover,.lb-btn:hover{transform:translateY(-2px)}
+.filter-btn:active,.gfilter-btn:active,.lb-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1a212e,0 8px 16px rgba(0,0,0,.4)}
+.filter-btn.active,.gfilter-btn.active{box-shadow:0 5px 0 #00703a,0 14px 26px rgba(0,224,101,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+
+/* Depth on every surface + pointer glare (vars set by tilt script) */
+.card,.item,.proj,.skill-group,.dual-card,.stat,.award,.more-projects,.gcard,.feature-banner,.cta,.board,.term{position:relative;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,0) 42%);
+  box-shadow:0 22px 44px rgba(0,0,0,.5),0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -14px 28px rgba(0,0,0,.28)}
+.card,.item,.skill-group,.dual-card,.stat,.award,.more-projects,.cta{overflow:hidden}
+.proj.featured{background-image:linear-gradient(180deg,#0f2a1a,var(--surface) 58%)}
+.dual-card.design{background-image:linear-gradient(145deg,#2a2210,#12161e 62%)}
+.skill-group.design-featured{background-image:linear-gradient(135deg,#2a2210,#131926 58%)}
+.award{background-image:linear-gradient(135deg,#1d2b18,var(--surface))}
+.cta{background-image:linear-gradient(160deg,#121926,#0d1118 55%)}
+.board,.term{background-image:linear-gradient(165deg,#131926,#0b0e13 60%)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.13),transparent 62%)}
+.tilt.tilting::after{opacity:1}
+.tilt{transition:transform .45s cubic-bezier(.2,.8,.3,1),border-color .25s ease}
+.tilt.tilting{transition:transform .12s ease-out,border-color .25s ease;will-change:transform}
+.gcard{transition:transform .45s cubic-bezier(.2,.8,.3,1),border-color .25s ease,box-shadow .3s ease}
+.gcard:hover{box-shadow:0 30px 56px rgba(0,0,0,.62),0 6px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.gcard-img img{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.gcard:hover .gcard-img img{transform:scale(1.07) rotate(.6deg)}
+
+/* Hero board / terminal rest at a 3D angle; tilt script overrides on hover */
+.hero-visual{transform-style:preserve-3d}
+.board{transform:perspective(1100px) rotateY(-4deg) rotateX(2deg)}
+.term{transform:perspective(1100px) rotateY(3deg) rotateX(1.5deg);margin-left:22px}
+.spin-badge{animation:floatY2 5.5s ease-in-out infinite}
+.mini-panel{box-shadow:inset 0 2px 8px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.35)}
+.swatches i{box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -4px 7px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
+.swatches i:nth-child(odd){transform:rotate(-5deg)}.swatches i:nth-child(even){transform:rotate(5deg)}
+.swatches i:hover{transform:translateY(-5px) rotate(0) scale(1.12)}
+.tool{box-shadow:0 6px 0 rgba(0,0,0,.5),0 14px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.22);animation:floatY2 4.8s ease-in-out infinite}
+.tool:nth-child(2){animation-delay:-.8s}.tool:nth-child(3){animation-delay:-1.6s}
+.tool:nth-child(4){animation-delay:-2.4s}.tool:nth-child(5){animation-delay:-3.2s}.tool:nth-child(6){animation-delay:-4s}
+.chip,.tag{box-shadow:0 5px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .22s cubic-bezier(.2,.9,.3,1.4)}
+.chip:hover,.tag:hover{transform:translateY(-2px) rotate(-1deg)}
+.skill-ico{box-shadow:0 7px 0 rgba(0,0,0,.45),0 16px 26px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25);transform:rotate(-4deg)}
+.proj-links a{box-shadow:0 5px 0 #10141c,0 12px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s ease,box-shadow .15s ease,color .15s ease,border-color .15s ease}
+.proj-links a:hover{transform:translateY(-2px)}
+.proj-links a:active{transform:translateY(3px);box-shadow:0 2px 0 #10141c,0 8px 16px rgba(0,0,0,.4)}
+.proj-links a.demo{box-shadow:0 5px 0 #00703a,0 14px 26px rgba(0,224,101,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.contact-links a,.contact-links button{box-shadow:0 6px 0 #10141c,0 14px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s ease,box-shadow .15s ease,color .15s ease,border-color .15s ease}
+.contact-links a:hover,.contact-links button:hover{transform:translateY(-2px) translateX(3px)}
+.contact-links a:active,.contact-links button:active{transform:translateY(3px);box-shadow:0 2px 0 #10141c,0 8px 16px rgba(0,0,0,.4)}
+.award .medal{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:27px;margin-bottom:14px;
+  background:radial-gradient(circle at 32% 28%,#fff3cf,#ffc531 52%,#a87600);box-shadow:0 10px 0 rgba(0,0,0,.4),0 20px 32px rgba(0,0,0,.5),inset 0 3px 5px rgba(255,255,255,.65),inset 0 -6px 10px rgba(0,0,0,.3);
+  animation:floatY 5s ease-in-out infinite}
+.award:nth-child(2) .medal{animation-delay:-1.6s}.award:nth-child(3) .medal{animation-delay:-3.2s}
+.feature-banner img{box-shadow:0 24px 44px rgba(0,0,0,.55);transform:perspective(900px) rotateY(-4deg) rotateX(2deg)}
+.skills-sec{box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.marquee{transform:rotate(-1.1deg) scale(1.03);box-shadow:0 18px 36px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.25);margin-bottom:14px}
+@keyframes lbPop{from{opacity:0;transform:perspective(1000px) rotateX(7deg) translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+.lightbox.open .lb-inner{animation:lbPop .45s cubic-bezier(.2,.9,.3,1.15) both;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+
+/* Scroll reveal in 3D (class added by script only, so no-JS stays visible) */
+.will-reveal{opacity:0;transform:perspective(1000px) rotateX(9deg) translateY(42px)}
+.will-reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+@media(prefers-reduced-motion:reduce){.will-reveal{opacity:1;transform:none}.board,.term,.feature-banner img,.marquee{transform:none}.marquee{margin-bottom:0}}
+@media(max-width:860px){.board{transform:perspective(1100px) rotateY(-2deg) rotateX(1deg)}.term{transform:perspective(1100px) rotateY(1.5deg);margin-left:0}.feature-banner img{transform:none}}
+
+/* ============ THEMED PROJECT CARDS ============ */
+.proj-grid{gap:20px}
+.proj{padding:0;gap:0;border-radius:20px;background:var(--surface);--accent:var(--green);--accent-ink:#03150a;--accent-soft:rgba(0,224,101,.12)}
+.proj::before{display:none}
+.proj.featured{display:grid;grid-template-columns:.92fr 1.08fr;background:var(--surface)}
+.proj.theme-shop{--accent:#ff8a1e;--accent-ink:#221100;--accent-soft:rgba(255,138,30,.13)}
+.proj.theme-mart{--accent:#4da3ff;--accent-ink:#04182e;--accent-soft:rgba(77,163,255,.13)}
+.proj.theme-chat{--accent:#25d366;--accent-ink:#03240f;--accent-soft:rgba(37,211,102,.13)}
+.proj.theme-notes{--accent:#c084fc;--accent-ink:#24073d;--accent-soft:rgba(192,132,252,.14)}
+.proj.theme-agro{--accent:#a3e635;--accent-ink:#1a2e05;--accent-soft:rgba(163,230,53,.13)}
+.proj:hover{border-color:var(--accent)}
+.proj-visual{position:relative;isolation:isolate;overflow:hidden;min-height:176px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;color:#fff}
+.proj.featured .proj-visual{min-height:100%}
+.theme-shop .proj-visual{background:linear-gradient(135deg,#3a1c00,#8a3d00 52%,#ff8a1e 135%)}
+.theme-mart .proj-visual{background:linear-gradient(135deg,#071a38,#144a8a 54%,#4da3ff 135%)}
+.theme-chat .proj-visual{background:linear-gradient(135deg,#04240f,#0b5c2e 54%,#25d366 140%)}
+.theme-notes .proj-visual{background:linear-gradient(135deg,#24073d,#5b21b6 54%,#c084fc 140%)}
+.theme-agro .proj-visual{background:linear-gradient(135deg,#16290a,#3f6212 54%,#a3e635 145%)}
+.proj-visual::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.28) 1.4px,transparent 1.5px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 38%,#000);mask-image:linear-gradient(115deg,transparent 38%,#000)}
+.proj-visual::after{content:"";position:absolute;z-index:-1;width:230px;height:230px;border-radius:50%;right:-78px;top:-104px;
+  border:34px solid rgba(255,255,255,.13);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.proj-visual-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.proj-icon{width:66px;height:66px;flex:none;display:grid;place-items:center;border-radius:18px;color:#fff;
+  background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 8px 0 rgba(0,0,0,.28),0 20px 32px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.55);
+  transform:rotate(-5deg);transition:transform .35s cubic-bezier(.2,.9,.3,1.45)}
+.proj-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.proj:hover .proj-icon{transform:rotate(3deg) translateY(-4px) scale(1.05)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(3,10,6,.72);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:999px;
+  box-shadow:0 10px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.3);white-space:nowrap}
+.live-pill i{width:8px;height:8px;border-radius:50%;background:#2bf082;box-shadow:0 0 0 4px rgba(43,240,130,.25);flex:none}
+.proj-visual-word{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-weight:900;font-size:clamp(32px,4vw,44px);line-height:.95;
+  letter-spacing:-.025em;text-transform:uppercase;text-shadow:2px 3px 0 rgba(0,0,0,.32),5px 8px 20px rgba(0,0,0,.4);overflow-wrap:anywhere}
+.proj-visual-word small{display:block;margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  letter-spacing:.06em;text-transform:none;color:rgba(255,255,255,.92);text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.proj-visual-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.proj-visual-chips span{font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:999px;color:#fff;
+  background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);white-space:nowrap}
+/* Themed mini-scenes in the header corner */
+.proj-scene{position:absolute;right:20px;bottom:20px;width:118px;height:86px;pointer-events:none;opacity:.96}
+.proj-scene i{position:absolute;display:block}
+.scene-shop i,.scene-mart i{width:34px;height:42px;border-radius:8px;background:rgba(255,255,255,.92);
+  box-shadow:0 12px 22px rgba(0,0,0,.34),inset 0 -12px 0 rgba(0,0,0,.12)}
+.scene-shop i:nth-child(1){right:66px;bottom:4px;transform:rotate(-7deg);background:#fff7ed}
+.scene-shop i:nth-child(2){right:34px;bottom:16px;transform:rotate(4deg);background:#ffe4c2}
+.scene-shop i:nth-child(3){right:2px;bottom:2px;transform:rotate(9deg);background:#fff}
+.scene-mart i:nth-child(1){right:66px;bottom:14px;transform:rotate(6deg);background:#e0efff}
+.scene-mart i:nth-child(2){right:34px;bottom:2px;transform:rotate(-5deg);background:#fff}
+.scene-mart i:nth-child(3){right:2px;bottom:18px;transform:rotate(8deg);background:#bfdcff}
+.scene-chat i{border-radius:16px 16px 16px 4px;box-shadow:0 12px 22px rgba(0,0,0,.32)}
+.scene-chat i:nth-child(1){right:8px;bottom:42px;width:82px;height:32px;background:#fff}
+.scene-chat i:nth-child(2){right:34px;bottom:6px;width:70px;height:30px;background:#dcf8c6;border-radius:16px 16px 4px 16px}
+.scene-chat i::after{content:"";position:absolute;left:13px;top:12px;width:42px;height:6px;border-radius:99px;background:rgba(7,94,84,.45);box-shadow:0 0 0 0 transparent}
+.scene-chat i:nth-child(2)::after{width:34px;background:rgba(7,94,84,.55)}
+.scene-notes i{width:58px;height:58px;border-radius:4px 4px 16px 4px;box-shadow:0 14px 24px rgba(0,0,0,.36)}
+.scene-notes i:nth-child(1){right:44px;bottom:12px;background:#fde68a;transform:rotate(-8deg)}
+.scene-notes i:nth-child(2){right:6px;bottom:2px;background:#fbcfe8;transform:rotate(7deg)}
+.scene-notes i::after{content:"";position:absolute;left:10px;top:13px;width:34px;height:5px;border-radius:99px;background:rgba(36,7,61,.42);box-shadow:0 11px 0 rgba(36,7,61,.3),0 22px 0 rgba(36,7,61,.2)}
+.scene-agro i:nth-child(1){right:12px;bottom:46px;width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff7cc,#ffc531 58%,#d97706);box-shadow:0 14px 26px rgba(0,0,0,.34),0 0 30px rgba(255,197,49,.5)}
+.scene-agro i:nth-child(2),.scene-agro i:nth-child(3){right:-8px;width:132px;height:34px;border-radius:50% 50% 0 0}
+.scene-agro i:nth-child(2){bottom:10px;background:rgba(190,242,100,.75)}
+.scene-agro i:nth-child(3){bottom:-8px;background:rgba(65,98,18,.9)}
+.proj-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.proj h3{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-size:23px;font-weight:800;letter-spacing:-.015em}
+.proj h3 a:hover{color:var(--accent)}
+.proj ul li::before{color:var(--accent)}
+.proj .chip{border-color:var(--accent);background:var(--accent-soft)}
+.badge-live{background:var(--accent);color:var(--accent-ink)}
+.proj-links{margin-top:auto;padding-top:8px}
+.proj-links a{flex:1 1 150px;justify-content:center;min-height:50px;padding:12px 16px;font-size:14.5px}
+.proj-links a:hover{border-color:var(--accent);color:var(--accent)}
+.proj-links a.demo{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  border-color:var(--accent);color:var(--accent-ink);box-shadow:0 5px 0 rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.36),inset 0 2px 0 rgba(255,255,255,.55)}
+.proj-links a.demo:hover{color:var(--accent-ink);filter:brightness(1.08)}
+@media(max-width:1020px){.proj-scene{opacity:.55}}
+@media(max-width:860px){
+  .proj.featured{grid-template-columns:1fr}
+  .proj.featured .proj-visual{min-height:176px}
+}
+@media(max-width:540px){
+  .proj-visual{min-height:158px;padding:18px}
+  .proj.featured .proj-visual{min-height:158px}
+  .proj-icon{width:56px;height:56px;border-radius:15px}
+  .proj-icon svg{width:29px;height:29px}
+  .proj-visual-word{font-size:31px;max-width:78%}
+  .proj-visual-word small{font-size:11.5px}
+  .proj-scene{right:12px;bottom:14px;transform:scale(.78);transform-origin:bottom right;opacity:.8}
+  .proj-visual-chips span:nth-child(n+3){display:none}
+  .proj-body{padding:20px}
+  .proj-top .repo{overflow-wrap:anywhere}
+  .proj-links a{flex-basis:128px}
+}
+/* ============ MINI-UI DISPLAYS: each header shows the work itself ============ */
+.proj-visual{min-height:252px;justify-content:flex-start;gap:14px}
+.proj.featured .proj-visual{min-height:100%}
+.proj-visual-word{font-size:27px}
+.proj-visual-word small{margin-top:4px}
+.mini{position:relative;z-index:1;margin-top:auto;background:rgba(255,255,255,.97);color:#16202c;border-radius:14px;
+  padding:12px;font-size:12px;line-height:1.35;box-shadow:0 18px 34px rgba(0,0,0,.38),inset 0 1px 0 #fff;
+  transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.proj:hover .mini{transform:translateY(-3px) rotate(-.4deg)}
+.mini-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mini-dots{display:flex;gap:4px;flex:none}.mini-dots i{width:8px;height:8px;border-radius:50%}
+.mini-dots i:nth-child(1){background:#f87171}.mini-dots i:nth-child(2){background:#fbbf24}.mini-dots i:nth-child(3){background:#34d399}
+.mini-search{flex:1;min-width:0;background:#eef2f6;border-radius:999px;padding:6px 11px;color:#64748b;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-cart{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:11px;padding:6px 10px;border-radius:999px}
+.mini-cart svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ShopNest — shop window */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.prod{border:1px solid #e5eaf0;border-radius:10px;padding:7px;background:#fff;min-width:0}
+.prod-thumb{height:40px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;margin-bottom:6px;position:relative;font-family:"Bricolage Grotesque",sans-serif}
+.prod-thumb .off{position:absolute;top:4px;left:4px;background:#e11d48;color:#fff;font-size:9px;font-weight:900;padding:2px 5px;border-radius:99px;font-family:Manrope,sans-serif}
+.prod b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod .price{color:#c2410c;font-weight:900;font-size:11.5px}
+.prod .old{color:#94a3b8;text-decoration:line-through;font-size:10px;margin-left:3px}
+.cod-bar{margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff7ed;border:1px dashed #fdba74;color:#9a3412;border-radius:9px;padding:7px 10px;font-weight:800;font-size:11px}
+.track{margin-top:11px}
+.track-head{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:#64748b}
+.track-head b{color:#c2410c}
+.track-line{height:5px;background:#e5e7eb;border-radius:99px;position:relative;margin:7px 2px 6px}
+.track-line i{position:absolute;left:0;top:0;bottom:0;width:66%;background:#ff8a1e;border-radius:99px}
+.track-steps{display:flex;justify-content:space-between;gap:4px;font-size:9.5px;color:#94a3b8;font-weight:700}
+.track-steps .done{color:#c2410c}
+/* NexaMart — storefront */
+.offer{background:linear-gradient(92deg,#0b4f9e,#4da3ff);color:#fff;border-radius:11px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.offer b{font-size:15px;line-height:1.15;display:block}
+.offer small{display:block;opacity:.92;font-size:11px;margin-top:2px}
+.offer>span{background:#fff;color:#0b4f9e;font-weight:900;padding:6px 10px;border-radius:999px;font-size:11px;white-space:nowrap}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.cat{text-align:center;font-size:10.5px;font-weight:800;color:#334155;min-width:0}
+.cat i{display:grid;place-items:center;height:34px;border-radius:9px;font-style:normal;font-size:15px;font-weight:900;color:#fff;margin-bottom:4px;font-family:"Bricolage Grotesque",sans-serif}
+.mini-row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.mini-pill{display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-weight:800;font-size:11px;white-space:nowrap}
+.mini-pill.heart{color:#be123c;background:#fff1f2;border-color:#fecdd3}
+.mini-pill svg{width:12px;height:12px;fill:currentColor}
+/* WhatsApp Bot — phone chat */
+.mini.phone{padding:0;overflow:hidden;background:#ece5dd}
+.phone-head{background:#075e54;color:#fff;padding:9px 12px;display:flex;gap:9px;align-items:center}
+.phone-avatar{width:29px;height:29px;flex:none;border-radius:50%;background:#25d366;color:#03240f;display:grid;place-items:center;font-weight:900;font-size:13px}
+.phone-head b{font-size:12.5px;display:block;line-height:1.15}
+.phone-head small{opacity:.85;font-size:10.5px}
+.chat-body{padding:10px;display:grid;gap:7px;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.4px);background-size:14px 14px}
+.bubble{max-width:88%;padding:7px 10px;border-radius:10px;font-size:11.5px;line-height:1.5;box-shadow:0 2px 4px rgba(0,0,0,.14);color:#111b21}
+.bubble.in{background:#fff;justify-self:start;border-top-left-radius:2px}
+.bubble.out{background:#dcf8c6;justify-self:end;border-top-right-radius:2px}
+.bubble b{color:#075e54}
+.bubble .ticks{color:#53bdeb;font-size:10px;white-space:nowrap}
+/* MySpace — notes board */
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sticky{border-radius:4px 4px 14px 4px;padding:9px 10px;min-height:62px;box-shadow:0 8px 16px rgba(0,0,0,.16);color:#292524}
+.sticky.y{background:#fde68a;transform:rotate(-2deg)}
+.sticky.p{background:#fbcfe8;transform:rotate(1.6deg)}
+.sticky b{font-size:11.5px;display:block;margin-bottom:6px}
+.sticky .lines i{display:block;height:4px;border-radius:99px;background:rgba(0,0,0,.24);margin:5px 0}
+.sticky .lines i:nth-child(2){width:78%}.sticky .lines i:nth-child(3){width:55%}
+.selfchat{margin-top:10px;background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;border-radius:12px 12px 12px 3px;padding:8px 11px;font-weight:700;font-size:11.5px}
+.selfchat small{display:block;color:#8b5cf6;font-weight:800;font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.file-list{margin-top:9px;display:grid;gap:6px}
+.file-row{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e9e4f5;border-radius:8px;padding:6px 10px;font-weight:700;font-size:11px;color:#334155}
+.file-row span{color:#7c3aed;white-space:nowrap}
+.reminder-pill{display:inline-flex;align-items:center;gap:6px;margin-top:9px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:6px 11px;font-weight:900;font-size:11px}
+.reminder-pill svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* AgroBD — farm field */
+.field{position:relative;height:66px;border-radius:11px;overflow:hidden;background:linear-gradient(#bae6fd 0 54%,#a3e635 55%,#65a30d);margin-bottom:10px}
+.field .sun{position:absolute;right:14px;top:8px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff7cc,#ffc531 60%,#d97706);box-shadow:0 0 22px rgba(255,197,49,.75)}
+.field .rows{position:absolute;left:-12%;right:-12%;bottom:-16px;height:44px;background:repeating-linear-gradient(90deg,rgba(63,98,18,.55) 0 8px,transparent 8px 23px);transform:skewX(-14deg)}
+.field .season{position:absolute;left:9px;top:9px;background:rgba(255,255,255,.94);color:#365314;font-weight:900;font-size:11px;padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.crop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crop{text-align:center;border:1px solid #e7f0d8;border-radius:10px;padding:8px 4px;background:#fcfff5;min-width:0}
+.crop i{width:34px;height:34px;margin:0 auto 5px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;color:#fff;box-shadow:inset 0 -5px 8px rgba(0,0,0,.22)}
+.crop b{display:block;font-size:11.5px}
+.crop small{color:#65a30d;font-weight:800;font-size:10.5px}
+.support-bar{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f7fee7;border:1px solid #bef264;border-radius:9px;padding:7px 10px;font-weight:800;color:#365314;font-size:11.5px}
+.support-bar span{background:#65a30d;color:#fff;padding:5px 9px;border-radius:999px;white-space:nowrap;font-size:11px}
+@media(max-width:860px){.proj.featured .proj-visual{min-height:252px}}
+@media(max-width:540px){
+  .proj-visual,.proj.featured .proj-visual{min-height:0;padding:18px}
+  .proj-visual-word{font-size:24px;max-width:none}
+  .mini{padding:10px}
+  .prod-thumb{height:34px}
+  .bubble{font-size:11px}
+}
+
+/* ============ 3D MINI-UI SCENES: layered depth inside each project display ============ */
+.proj-visual{--px:0;--py:0;--ry:-6deg;perspective:950px;padding-bottom:44px}
+.theme-mart .proj-visual{--ry:5deg}
+.theme-chat .proj-visual{--ry:8deg}
+.theme-notes .proj-visual{--ry:-5deg}
+.theme-agro .proj-visual{--ry:4deg}
+.proj-visual::before{opacity:.65;
+  background-image:radial-gradient(rgba(255,255,255,.30) 1.4px,transparent 1.5px),
+    linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:22px 22px,44px 44px,44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 88%);
+  mask-image:linear-gradient(180deg,transparent 30%,#000 88%)}
+.proj-visual::after{transform:translate3d(calc(var(--px)*-20px),calc(var(--py)*-14px),0);transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.proj-visual-word{transform:translate3d(calc(var(--px)*-12px),calc(var(--py)*-8px),0);transition:transform .5s cubic-bezier(.2,.8,.3,1);
+  text-shadow:1px 1px 0 rgba(0,0,0,.35),2px 2px 0 rgba(0,0,0,.32),3px 3px 0 rgba(0,0,0,.28),4px 5px 0 rgba(0,0,0,.22),7px 12px 24px rgba(0,0,0,.5)}
+.live-pill{transform:translate3d(calc(var(--px)*14px),calc(var(--py)*10px),0);transition:transform .5s cubic-bezier(.2,.8,.3,1);
+  box-shadow:0 4px 0 rgba(0,0,0,.45),0 16px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+@keyframes miniFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.mini,.proj:hover .mini{transform-style:preserve-3d;
+  transform:translate3d(calc(var(--px)*-9px),calc(var(--py)*-7px),0)
+    rotateX(calc(5deg + var(--py)*-8deg)) rotateY(calc(var(--ry) + var(--px)*12deg));
+  transition:transform .5s cubic-bezier(.2,.8,.3,1);
+  animation:miniFloat 6.5s ease-in-out infinite;
+  box-shadow:0 3px 0 rgba(0,0,0,.28),0 10px 0 rgba(0,0,0,.16),0 34px 54px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+.theme-mart .mini{animation-delay:-1.3s}.theme-chat .mini{animation-delay:-2.6s}
+.theme-notes .mini{animation-delay:-3.9s}.theme-agro .mini{animation-delay:-5.2s}
+.mini::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:var(--accent);filter:brightness(.5) saturate(1.1);
+  transform:translate3d(11px,13px,-20px);box-shadow:0 30px 44px rgba(0,0,0,.5)}
+.float-chip{position:absolute;z-index:4;pointer-events:none;white-space:nowrap;
+  font-size:11.5px;font-weight:900;letter-spacing:.02em;padding:8px 13px;border-radius:999px;
+  animation:miniFloat 5.2s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.fc-a{top:80px;right:16px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),var(--accent);color:var(--accent-ink);
+  transform:translate3d(calc(var(--px)*24px),calc(var(--py)*17px),0) rotate(-3deg);
+  box-shadow:0 5px 0 rgba(0,0,0,.5),0 20px 32px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6)}
+.fc-b{left:16px;bottom:9px;background:#fff;color:#16202c;animation-delay:-2.6s;
+  transform:translate3d(calc(var(--px)*18px),calc(var(--py)*13px),0) rotate(2.5deg);
+  box-shadow:0 5px 0 rgba(0,0,0,.42),0 20px 32px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+/* Inner layers at different depths */
+.prod-grid,.cat-grid,.chat-body,.notes-grid,.crop-grid,.mini-row,.file-list,.prod{transform-style:preserve-3d}
+.mini-bar{transform:translateZ(30px)}
+.mini-search{box-shadow:inset 0 2px 5px rgba(0,0,0,.14)}
+.mini-cart{box-shadow:0 4px 0 rgba(0,0,0,.4),0 12px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.prod{transform:translateZ(24px);box-shadow:0 4px 0 #d7e0ea,0 16px 26px rgba(22,32,44,.22)}
+.prod:nth-child(2){transform:translateZ(40px) rotate(1.2deg)}
+.prod:nth-child(3){transform:translateZ(31px) rotate(-1.2deg)}
+.prod-thumb{transform:translateZ(15px);box-shadow:0 8px 16px rgba(22,32,44,.3),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -7px 10px rgba(0,0,0,.28)}
+.cod-bar{transform:translateZ(38px) rotate(-.6deg);box-shadow:0 4px 0 #f3c48d,0 16px 26px rgba(154,52,18,.28)}
+.track{transform:translateZ(18px)}
+.track-line{box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.track-line i{box-shadow:0 3px 8px rgba(255,138,30,.55)}
+.offer{transform:translateZ(38px) rotate(-1deg);box-shadow:0 5px 0 #073763,0 20px 32px rgba(11,79,158,.42),inset 0 2px 0 rgba(255,255,255,.45)}
+.offer>span{box-shadow:0 4px 0 rgba(0,0,0,.32),0 10px 18px rgba(0,0,0,.28)}
+.cat{transform:translateZ(22px)}
+.cat:nth-child(2){transform:translateZ(34px) rotate(1.5deg)}
+.cat:nth-child(3){transform:translateZ(27px) rotate(-1.5deg)}
+.cat:nth-child(4){transform:translateZ(38px) rotate(1deg)}
+.cat i{box-shadow:0 5px 0 rgba(0,0,0,.3),0 14px 22px rgba(22,32,44,.3),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -7px 10px rgba(0,0,0,.3)}
+.mini-pill{transform:translateZ(46px);box-shadow:0 4px 0 rgba(30,64,175,.35),0 14px 24px rgba(22,32,44,.26)}
+.mini-pill.heart{box-shadow:0 4px 0 rgba(190,18,60,.32),0 14px 24px rgba(22,32,44,.26)}
+.mini.phone{overflow:visible}
+.phone-head{border-radius:14px 14px 0 0;transform:translateZ(28px);box-shadow:0 12px 24px rgba(7,94,84,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.phone-avatar{box-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.6)}
+.chat-body{border-radius:0 0 14px 14px}
+.bubble.in{transform:translateZ(24px) rotate(-1deg);box-shadow:0 4px 0 rgba(0,0,0,.16),0 14px 24px rgba(17,27,33,.24)}
+.bubble.out{transform:translateZ(44px) rotate(1deg);box-shadow:0 4px 0 rgba(101,140,60,.45),0 16px 26px rgba(17,27,33,.28)}
+.sticky.y{transform:translateZ(42px) rotate(-2.5deg);box-shadow:0 5px 0 #d9a92c,0 20px 32px rgba(41,37,36,.34)}
+.sticky.p{transform:translateZ(30px) rotate(2deg);box-shadow:0 5px 0 #d67fb4,0 18px 30px rgba(41,37,36,.32)}
+.selfchat{transform:translateZ(22px);box-shadow:0 4px 0 #c4b5fd,0 16px 26px rgba(76,29,149,.26)}
+.file-row{transform:translateZ(16px);box-shadow:0 3px 0 #ddd3f5,0 12px 20px rgba(51,65,85,.2)}
+.file-row:nth-child(2){transform:translateZ(26px) rotate(-.5deg)}
+.reminder-pill{transform:translateZ(54px) rotate(-2deg);box-shadow:0 5px 0 #c98f16,0 18px 30px rgba(146,64,14,.36),inset 0 1px 0 rgba(255,255,255,.7)}
+.field{transform:translateZ(20px) rotateX(11deg);transform-origin:50% 100%;box-shadow:0 6px 0 #4d7c0f,0 22px 34px rgba(54,83,20,.38)}
+.field .season{box-shadow:0 4px 0 rgba(0,0,0,.25),0 12px 20px rgba(0,0,0,.28)}
+.crop{transform:translateZ(32px);box-shadow:0 4px 0 #cfe3ae,0 16px 26px rgba(54,83,20,.24)}
+.crop:nth-child(2){transform:translateZ(44px) rotate(1.5deg)}
+.crop:nth-child(3){transform:translateZ(36px) rotate(-1.5deg)}
+.crop i{box-shadow:0 5px 0 rgba(0,0,0,.3),0 14px 22px rgba(22,32,44,.3),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -7px 10px rgba(0,0,0,.3)}
+.support-bar{transform:translateZ(46px) rotate(-.6deg);box-shadow:0 4px 0 #a3c96b,0 16px 26px rgba(54,83,20,.3)}
+.support-bar span{box-shadow:0 3px 0 rgba(0,0,0,.35),0 9px 16px rgba(0,0,0,.28)}
+@media(max-width:540px){
+  .proj .proj-visual{--ry:-3deg}
+  .fc-a{top:72px;right:12px;font-size:10.5px;padding:7px 11px}
+  .fc-b{display:none}
+  .proj .proj-visual{padding-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mini,.proj:hover .mini,.float-chip,.proj-visual-word,.live-pill,.proj-visual::after{transform:none;animation:none}
+  .mini *,.mini::before{transform:none}
+}
 </style>
 </head>
 <body>
@@ -346,6 +757,15 @@ footer b{color:#fff} footer a{color:var(--green);font-weight:700}
 </header>
 
 <div class="hero" id="top">
+  <div class="hero-floor" aria-hidden="true"></div>
+  <div class="scene3d" id="scene3d" aria-hidden="true">
+    <span class="shape s-orb1"><i></i></span>
+    <span class="shape s-orb2"><i></i></span>
+    <span class="shape s-orb3"><i></i></span>
+    <span class="shape s-cube"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></span>
+    <span class="shape s-ring"><i></i></span>
+    <span class="shape s-dia"><i></i></span>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <h1><span class="line name">Sanjida</span><span class="line name hl">Akter</span><span class="line" style="font-size:.52em;letter-spacing:-.02em;margin-top:14px;line-height:1">Code <span class="amp">&amp;</span> <span class="hl">Design</span></span></h1>
@@ -488,7 +908,7 @@ footer b{color:#fff} footer a{color:var(--green);font-weight:700}
 
   <!-- PROJECTS -->
   <section id="projects">
-    <div class="section-head"><span class="kicker">03 — Projects</span><h2>GitHub <em>projects</em></h2><p>All five public projects from my GitHub — <a href="https://github.com/Sanjida2226?tab=repositories" target="_blank" rel="noopener">github.com/Sanjida2226</a>. Filter by type, then open the repo to read the code.</p></div>
+    <div class="section-head"><span class="kicker">03 — Projects</span><h2>GitHub <em>projects</em></h2><p>All five public projects from my GitHub — <a href="https://github.com/Sanjida2226?tab=repositories" target="_blank" rel="noopener">github.com/Sanjida2226</a>. Every project is live: filter by type, open a live demo, or read the code in the repository.</p></div>
     <div class="filters" role="group" aria-label="Filter projects">
       <button class="filter-btn active" data-filter="all" type="button">All projects</button>
       <button class="filter-btn" data-filter="web" type="button">Web</button>
@@ -496,7 +916,22 @@ footer b{color:#fff} footer a{color:var(--green);font-weight:700}
       <button class="filter-btn" data-filter="mobile" type="button">Mobile</button>
     </div>
     <div class="proj-grid">
-      <article class="proj featured" data-cat="web">
+      <article class="proj featured theme-shop" data-cat="web">
+        <div class="proj-visual" aria-hidden="true">
+          <div class="proj-visual-top"><div class="proj-visual-word">ShopNest<small>eCommerce store for Bangladeshi shoppers</small></div><span class="live-pill"><i></i>Live</span></div>
+          <span class="float-chip fc-a">Flash Sale</span><span class="float-chip fc-b">450 Products</span>
+          <div class="mini">
+            <div class="mini-bar"><span class="mini-dots"><i></i><i></i><i></i></span><span class="mini-search">Search 450 products…</span><span class="mini-cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h7.9a1.8 1.8 0 0 0 1.8-1.4L20.6 8H6"/><circle cx="9.5" cy="20.4" r="1.4"/><circle cx="17.2" cy="20.4" r="1.4"/></svg>3</span></div>
+            <div class="prod-grid">
+              <div class="prod"><div class="prod-thumb" style="background:linear-gradient(145deg,#fb923c,#ea580c)"><span class="off">-20%</span>S</div><b>Printed Saree</b><span class="price">৳1,250</span><span class="old">৳1,560</span></div>
+              <div class="prod"><div class="prod-thumb" style="background:linear-gradient(145deg,#38bdf8,#0369a1)">H</div><b>Headphones</b><span class="price">৳899</span></div>
+              <div class="prod"><div class="prod-thumb" style="background:linear-gradient(145deg,#f472b6,#be185d)"><span class="off">Flash</span>R</div><b>Running Shoes</b><span class="price">৳1,750</span><span class="old">৳2,200</span></div>
+            </div>
+            <div class="cod-bar"><span>Cash on Delivery</span><span>Dhaka ৳80 · Outside ৳120</span></div>
+            <div class="track"><div class="track-head"><span>Order SN-1042</span><b>Shipped</b></div><div class="track-line"><i></i></div><div class="track-steps"><span class="done">✓ Placed</span><span class="done">✓ Processing</span><span class="done">✓ Shipped</span><span>Delivered</span></div></div>
+          </div>
+        </div>
+        <div class="proj-body">
         <div class="proj-top"><span class="repo">Sanjida2226 / shopnest</span><span class="badges"><span class="badge badge-live">● Live demo</span><span class="badge badge-cat">Featured</span></span></div>
         <h3><a href="https://github.com/Sanjida2226/shopnest" target="_blank" rel="noopener">ShopNest — Daraz-like eCommerce Website</a></h3>
         <p>A full online shop built for Bangladeshi shoppers: 450 products in 15 categories, a Flash Sale with live countdown, search and filters, checkout with cash on delivery, order tracking, and a separate Admin Dashboard for orders, customers and sales. No framework, no build step — Firebase handles login and orders, hosted live on Netlify.</p>
@@ -504,40 +939,109 @@ footer b{color:#fff} footer a{color:var(--green);font-weight:700}
         <div class="chips stack"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Netlify</span></div>
         <div class="proj-links">
           <a href="https://github.com/Sanjida2226/shopnest" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a>
-          <a class="demo" href="https://steady-biscuit-ad3f7e.netlify.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="demo" href="https://sanjida2226.github.io/shopnest/" target="_blank" rel="noopener">Live Demo ↗</a>
+        </div>
         </div>
       </article>
 
-      <article class="proj" data-cat="web">
-        <div class="proj-top"><span class="repo">Sanjida2226 / nexamart</span><span class="badges"><span class="badge badge-cat">Web</span></span></div>
+      <article class="proj theme-mart" data-cat="web">
+        <div class="proj-visual" aria-hidden="true">
+          <div class="proj-visual-top"><div class="proj-visual-word">NexaMart<small>Modern online store with admin dashboard</small></div><span class="live-pill"><i></i>Live</span></div>
+          <span class="float-chip fc-a">15 Categories</span><span class="float-chip fc-b">Quick View</span>
+          <div class="mini">
+            <div class="offer"><div><b>Flash Offer — up to 40% OFF</b><small>450 products · 15 categories</small></div><span>Shop now</span></div>
+            <div class="cat-grid">
+              <div class="cat"><i style="background:linear-gradient(145deg,#f472b6,#be185d)">F</i>Fashion</div>
+              <div class="cat"><i style="background:linear-gradient(145deg,#38bdf8,#0369a1)">E</i>Electronics</div>
+              <div class="cat"><i style="background:linear-gradient(145deg,#fbbf24,#d97706)">H</i>Home</div>
+              <div class="cat"><i style="background:linear-gradient(145deg,#a78bfa,#6d28d9)">B</i>Beauty</div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-pill heart"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.6 1.2 6 3.4C14.4 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9Z"/></svg>Wishlist · 12</span>
+              <span class="mini-pill">Cart · ৳2,450</span>
+              <span class="mini-pill">Colour: Black · Size: M</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+        <div class="proj-top"><span class="repo">Sanjida2226 / nexamart</span><span class="badges"><span class="badge badge-live">● Live demo</span><span class="badge badge-cat">Web</span></span></div>
         <h3><a href="https://github.com/Sanjida2226/nexamart" target="_blank" rel="noopener">NexaMart — Modern Online Store</a></h3>
         <p>A modern online store for Bangladesh with 450 products across 15 categories. Hero slider, product tabs, wishlist, quick-view popup, colour/size variants with variant pricing, coupons, order tracking and a full Admin Dashboard — plain HTML, CSS and vanilla JavaScript with Firebase for auth and orders.</p>
         <div class="chips stack"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Firebase</span><span class="chip">Firestore</span></div>
-        <div class="proj-links"><a href="https://github.com/Sanjida2226/nexamart" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a></div>
+        <div class="proj-links"><a href="https://github.com/Sanjida2226/nexamart" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a><a class="demo" href="https://sanjida2226.github.io/nexamart/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+        </div>
       </article>
 
-      <article class="proj" data-cat="ai">
-        <div class="proj-top"><span class="repo">Sanjida2226 / nexamart-whatsapp-bot</span><span class="badges"><span class="badge badge-cat">AI &amp; Automation</span></span></div>
+      <article class="proj theme-chat" data-cat="ai">
+        <div class="proj-visual" aria-hidden="true">
+          <div class="proj-visual-top"><div class="proj-visual-word">WhatsApp Bot<small>Bangla auto-reply, orders &amp; bKash</small></div><span class="live-pill"><i></i>Live</span></div>
+          <span class="float-chip fc-a">Bangla Reply</span><span class="float-chip fc-b">bKash TrxID ✓</span>
+          <div class="mini phone">
+            <div class="phone-head"><span class="phone-avatar">N</span><div><b>NexaMart</b><small>online · auto-reply bot</small></div></div>
+            <div class="chat-body">
+              <div class="bubble in">আসসালামু আলাইকুম, এই জুতাটার দাম কত?</div>
+              <div class="bubble out">ওয়ালাইকুম আসসালাম! দাম <b>৳1,450</b>। অর্ডার করবেন? <span class="ticks">✓✓</span></div>
+              <div class="bubble in">হ্যাঁ, ঢাকায় ডেলিভারি দিন।</div>
+              <div class="bubble out"><b>✓ অর্ডার কনফার্ম হয়েছে!</b> bKash-এ পেমেন্ট করে TrxID পাঠান। <span class="ticks">✓✓</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+        <div class="proj-top"><span class="repo">Sanjida2226 / nexamart-whatsapp-bot</span><span class="badges"><span class="badge badge-live">● Live demo</span><span class="badge badge-cat">AI &amp; Automation</span></span></div>
         <h3><a href="https://github.com/Sanjida2226/nexamart-whatsapp-bot" target="_blank" rel="noopener">NexaMart WhatsApp Auto-Reply Bot</a></h3>
         <p>An AI auto-reply bot for a store's Business WhatsApp. It answers customers in Bangla, reads real prices from a Google Sheet — never inventing one — takes orders and collects bKash transaction IDs. The repo includes the importable 10-node n8n workflow, the Bangla system prompt and the product/FAQ/order sheets.</p>
         <div class="chips stack"><span class="chip">n8n</span><span class="chip">Gemini</span><span class="chip">Google Sheets</span><span class="chip">Riwhap</span><span class="chip">Webhooks</span></div>
-        <div class="proj-links"><a href="https://github.com/Sanjida2226/nexamart-whatsapp-bot" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a></div>
+        <div class="proj-links"><a href="https://github.com/Sanjida2226/nexamart-whatsapp-bot" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a><a class="demo" href="https://sanjida2226.github.io/nexamart-whatsapp-bot/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+        </div>
       </article>
 
-      <article class="proj" data-cat="web">
-        <div class="proj-top"><span class="repo">Sanjida2226 / myspace</span><span class="badges"><span class="badge badge-dev">In development</span><span class="badge badge-cat">Web</span></span></div>
+      <article class="proj theme-notes" data-cat="web">
+        <div class="proj-visual" aria-hidden="true">
+          <div class="proj-visual-top"><div class="proj-visual-word">MySpace<small>Notes, self-chat, files &amp; reminders</small></div><span class="live-pill"><i></i>Live</span></div>
+          <span class="float-chip fc-a">Offline Search</span><span class="float-chip fc-b">Drive Backup</span>
+          <div class="mini">
+            <div class="notes-grid">
+              <div class="sticky y"><b>Exam notes</b><span class="lines"><i></i><i></i><i></i></span></div>
+              <div class="sticky p"><b>Design ideas</b><span class="lines"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="selfchat"><small>Self-chat</small>Kalke 10 tay class — notes ready ✓</div>
+            <div class="file-list">
+              <div class="file-row">portfolio-final.pdf <span>2.4 MB</span></div>
+              <div class="file-row">design-signage.png <span>5.1 MB</span></div>
+            </div>
+            <span class="reminder-pill"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>Reminder · 9:00 AM</span>
+          </div>
+        </div>
+        <div class="proj-body">
+        <div class="proj-top"><span class="repo">Sanjida2226 / myspace</span><span class="badges"><span class="badge badge-live">● Live demo</span><span class="badge badge-dev">In development</span><span class="badge badge-cat">Web</span></span></div>
         <h3><a href="https://github.com/Sanjida2226/myspace" target="_blank" rel="noopener">MySpace — Notes &amp; File Storage App</a></h3>
         <p>A private self-chat, notes and file-storage web app. Sign in with Google, write notes in collections, store files with Google Drive backup, search offline, and set reminders — with themes. The repository currently holds the full project plan and README; code is in progress.</p>
         <div class="chips stack"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">NextAuth</span><span class="chip">Google Drive API</span></div>
-        <div class="proj-links"><a href="https://github.com/Sanjida2226/myspace" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a></div>
+        <div class="proj-links"><a href="https://github.com/Sanjida2226/myspace" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a><a class="demo" href="https://sanjida2226.github.io/myspace/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+        </div>
       </article>
 
-      <article class="proj" data-cat="mobile">
-        <div class="proj-top"><span class="repo">Sanjida2226 / agrobd</span><span class="badges"><span class="badge badge-dev">In development</span><span class="badge badge-cat">Mobile</span></span></div>
+      <article class="proj theme-agro" data-cat="mobile">
+        <div class="proj-visual" aria-hidden="true">
+          <div class="proj-visual-top"><div class="proj-visual-word">AgroBD<small>Agriculture support for farmers</small></div><span class="live-pill"><i></i>Live</span></div>
+          <span class="float-chip fc-a">Crop Guide</span><span class="float-chip fc-b">Farmer Support</span>
+          <div class="mini">
+            <div class="field"><span class="season">Boro Season Guide</span><span class="sun"></span><span class="rows"></span></div>
+            <div class="crop-grid">
+              <div class="crop"><i style="background:linear-gradient(145deg,#fbbf24,#d97706)">ধা</i><b>Rice</b><small>ধান · Boro</small></div>
+              <div class="crop"><i style="background:linear-gradient(145deg,#d6a35c,#92400e)">আ</i><b>Potato</b><small>আলু · Winter</small></div>
+              <div class="crop"><i style="background:linear-gradient(145deg,#f87171,#b91c1c)">ট</i><b>Tomato</b><small>টমেটো · Winter</small></div>
+            </div>
+            <div class="support-bar">Farmer support — crop problem?<span>Ask expert</span></div>
+          </div>
+        </div>
+        <div class="proj-body">
+        <div class="proj-top"><span class="repo">Sanjida2226 / agrobd</span><span class="badges"><span class="badge badge-live">● Live demo</span><span class="badge badge-dev">In development</span><span class="badge badge-cat">Mobile</span></span></div>
         <h3><a href="https://github.com/Sanjida2226/agrobd" target="_blank" rel="noopener">AgroBD — Agriculture Support App</a></h3>
         <p>A mobile application giving farmers agricultural information and support, with a user-friendly interface and database integration. The repository currently holds the project README; the Android code is in progress.</p>
         <div class="chips stack"><span class="chip">Android Studio</span><span class="chip">Java</span><span class="chip">Firebase / MySQL</span></div>
-        <div class="proj-links"><a href="https://github.com/Sanjida2226/agrobd" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a></div>
+        <div class="proj-links"><a href="https://github.com/Sanjida2226/agrobd" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Repository</a><a class="demo" href="https://sanjida2226.github.io/agrobd/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+        </div>
       </article>
     </div>
     <div class="more-projects">
@@ -842,6 +1346,93 @@ footer b{color:#fff} footer a{color:var(--green);font-weight:700}
       }
     }
     setTimeout(tick, 2300);
+  })();
+</script>
+<script>
+  (function () {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* Pointer tilt + glare on cards */
+    if (finePointer) {
+      var tiltEls = document.querySelectorAll('.board,.term,.dual-card,.stat,.card,.skill-group,.proj,.gcard,.item,.award,.feature-banner,.cta,.more-projects');
+      tiltEls.forEach(function (el) {
+        el.classList.add('tilt');
+        var raf = null;
+        el.addEventListener('pointermove', function (e) {
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = null;
+            var r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            var px = (e.clientX - r.left) / r.width;
+            var py = (e.clientY - r.top) / r.height;
+            var max = r.width > 720 ? 4 : (r.width > 380 ? 6 : 8);
+            el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            el.classList.add('tilting');
+            el.style.transform = 'perspective(1000px) rotateX(' + ((0.5 - py) * max).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * max).toFixed(2) + 'deg) translateY(-4px)';
+          });
+        });
+        el.addEventListener('pointerleave', function () {
+          if (raf) { cancelAnimationFrame(raf); raf = null; }
+          el.classList.remove('tilting');
+          el.style.transform = '';
+        });
+      });
+
+      /* Hero parallax: floating shapes drift against the cursor */
+      var hero = document.querySelector('.hero');
+      var scene = document.getElementById('scene3d');
+      if (hero && scene) {
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          scene.style.setProperty('--px', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+          scene.style.setProperty('--py', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+        });
+        hero.addEventListener('pointerleave', function () {
+          scene.style.setProperty('--px', '0');
+          scene.style.setProperty('--py', '0');
+        });
+      }
+      /* Project mini-UI parallax: layers drift at different depths */
+      document.querySelectorAll('.proj-visual').forEach(function (vis) {
+        var raf = null;
+        vis.addEventListener('pointermove', function (e) {
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = null;
+            var r = vis.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            vis.style.setProperty('--px', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+            vis.style.setProperty('--py', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+          });
+        });
+        vis.addEventListener('pointerleave', function () {
+          if (raf) { cancelAnimationFrame(raf); raf = null; }
+          vis.style.setProperty('--px', '0');
+          vis.style.setProperty('--py', '0');
+        });
+      });
+    }
+
+    /* 3D scroll reveal */
+    if ('IntersectionObserver' in window) {
+      var revealEls = document.querySelectorAll('.section-head,.feature-banner,.cta,.more-projects');
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revealEls.forEach(function (el) {
+        el.classList.add('will-reveal');
+        revealObs.observe(el);
+      });
+    }
   })();
 </script>
 </body>
