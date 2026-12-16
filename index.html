@@ -732,6 +732,137 @@ h1 .name.hl{filter:drop-shadow(3px 4px 0 rgba(0,110,55,.55)) drop-shadow(6px 10p
   .mini,.proj:hover .mini,.float-chip,.proj-visual-word,.live-pill,.proj-visual::after{transform:none;animation:none}
   .mini *,.mini::before{transform:none}
 }
+
+/* ============ SKILLS — colourful 3D cards ============ */
+#skills .skills-sec{
+  background:
+    radial-gradient(560px 340px at 6% -6%,rgba(0,224,101,.16),transparent 62%),
+    radial-gradient(620px 380px at 96% 4%,rgba(255,107,157,.15),transparent 62%),
+    radial-gradient(560px 360px at 88% 108%,rgba(77,163,255,.15),transparent 62%),
+    radial-gradient(520px 340px at 2% 104%,rgba(255,197,49,.12),transparent 62%),
+    #0c1017;
+  border-color:#2a3548}
+#skills .skills-sec::before,#skills .skills-sec::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(46px);z-index:0}
+#skills .skills-sec::before{width:300px;height:300px;top:-120px;right:-70px;opacity:.5;
+  background:radial-gradient(circle at 35% 35%,#ff6b9d,#a78bfa 58%,transparent 72%);animation:skillOrb 10s ease-in-out infinite}
+#skills .skills-sec::after{width:280px;height:280px;bottom:-130px;left:-60px;opacity:.45;
+  background:radial-gradient(circle at 35% 35%,#22d3ee,#00e065 58%,transparent 72%);animation:skillOrb 12s ease-in-out -5s infinite}
+@keyframes skillOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-26px,20px) scale(1.1)}}
+#skills .skills-sec>*{position:relative;z-index:1}
+#skills .kicker::before{width:40px;background:linear-gradient(90deg,#00e065,#22d3ee,#a78bfa,#ff6b9d)}
+#skills .section-head h2 em{background:linear-gradient(92deg,#00e065,#22d3ee 34%,#a78bfa 62%,#ff6b9d 86%,#ffc531);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 8s ease-in-out infinite}
+#skills .skills-grid{gap:18px}
+
+/* One colour family per skill group */
+#skills .skill-group:nth-child(1){--a:#00e065;--b:#a3e635;--ico:#0a1f0d}
+#skills .skill-group:nth-child(2){--a:#4da3ff;--b:#00d4ff;--ico:#ffffff}
+#skills .skill-group:nth-child(3){--a:#a78bfa;--b:#ff6b9d;--ico:#ffffff}
+#skills .skill-group:nth-child(4){--a:#ff8a1e;--b:#ffc531;--ico:#241300}
+#skills .skill-group:nth-child(5){--a:#2dd4bf;--b:#22d3ee;--ico:#04211d}
+#skills .skill-group:nth-child(6){--a:#ffc531;--b:#ff6b9d;--ico:#2a1400}
+#skills .skill-group:nth-child(7){--a:#ff4d6d;--b:#ff9e5c;--ico:#ffffff}
+
+#skills .skill-group{overflow:visible;transform-style:preserve-3d;border:1px solid transparent;border-radius:18px;
+  padding:26px 24px 30px;
+  background-image:
+    linear-gradient(90deg,var(--a),var(--b),var(--a)),
+    linear-gradient(160deg,#171e2c,#11161f 62%),
+    linear-gradient(140deg,var(--a),var(--b));
+  background-size:200% 5px,auto,auto;
+  background-position:0 100%,0 0,0 0;
+  background-repeat:no-repeat;
+  background-origin:border-box,padding-box,border-box;
+  background-clip:border-box,padding-box,border-box;
+  box-shadow:0 22px 44px rgba(0,0,0,.52),0 16px 38px color-mix(in srgb,var(--a) 16%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.1),inset 0 -16px 30px rgba(0,0,0,.3);
+  animation:skillBar 7s linear infinite;
+  transition:transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .35s ease}
+#skills .skill-group.design-featured{
+  background-image:
+    linear-gradient(90deg,var(--a),var(--b),var(--a)),
+    linear-gradient(140deg,#2c1e07,#1c1428 58%,#141926),
+    linear-gradient(140deg,var(--a),var(--b))}
+@keyframes skillBar{to{background-position:200% 100%,0 0,0 0}}
+#skills .skill-group:hover{
+  box-shadow:0 30px 56px rgba(0,0,0,.58),0 22px 52px color-mix(in srgb,var(--a) 34%,transparent),
+    0 0 0 1px color-mix(in srgb,var(--b) 45%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.14),inset 0 -16px 30px rgba(0,0,0,.3)}
+/* Slow gloss sweep across each card */
+#skills .skill-group::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  clip-path:inset(0 round 18px);transform:translateZ(44px);
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.09) 48%,transparent 64%);
+  background-size:240% 100%;background-position:190% 0;animation:skillShine 12s ease-in-out infinite}
+#skills .skill-group:nth-child(2)::before{animation-delay:-1.7s}
+#skills .skill-group:nth-child(3)::before{animation-delay:-3.4s}
+#skills .skill-group:nth-child(4)::before{animation-delay:-5.1s}
+#skills .skill-group:nth-child(5)::before{animation-delay:-6.8s}
+#skills .skill-group:nth-child(6)::before{animation-delay:-8.5s}
+#skills .skill-group:nth-child(7)::before{animation-delay:-10.2s}
+@keyframes skillShine{0%{background-position:190% 0}45%,100%{background-position:-110% 0}}
+#skills .skill-group.tilt::after{transform:translateZ(46px)}
+
+/* Floating gradient icon tile, lifted toward the viewer */
+#skills .skill-ico{width:54px;height:54px;border-radius:15px;color:var(--ico);
+  background:linear-gradient(145deg,var(--a),var(--b));
+  box-shadow:0 7px 0 color-mix(in srgb,var(--a) 52%,black),0 18px 30px color-mix(in srgb,var(--a) 42%,transparent),
+    inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.18);
+  transform:rotate(-5deg) translateZ(38px);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.45);
+  animation:skillFloat 5.2s ease-in-out infinite}
+#skills .skill-ico svg{width:25px;height:25px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+#skills .skill-group:nth-child(2) .skill-ico{animation-delay:-.8s}
+#skills .skill-group:nth-child(3) .skill-ico{animation-delay:-1.6s}
+#skills .skill-group:nth-child(4) .skill-ico{animation-delay:-2.4s}
+#skills .skill-group:nth-child(5) .skill-ico{animation-delay:-3.2s}
+#skills .skill-group:nth-child(6) .skill-ico{animation-delay:-4s}
+#skills .skill-group:nth-child(7) .skill-ico{animation-delay:-4.8s}
+@keyframes skillFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+#skills .skill-group:hover .skill-ico{transform:rotate(4deg) translateZ(52px) scale(1.07)}
+
+#skills .skill-group h3{margin:16px 0 8px;font-size:18px;transform:translateZ(28px)}
+#skills .skill-group h3::after{content:"";display:block;width:46px;height:4px;border-radius:99px;margin-top:9px;
+  background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 4px 12px color-mix(in srgb,var(--a) 55%,transparent)}
+#skills .skill-group.design-featured h3{font-size:20px}
+#skills .skill-group p{color:#b9c3d4;transform:translateZ(22px)}
+
+/* Tinted chips with a glowing colour dot */
+#skills .chips{transform:translateZ(20px);gap:8px}
+#skills .chip{position:relative;overflow:hidden;gap:7px;padding:8px 12px;color:#fff;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--a) 20%,transparent),color-mix(in srgb,var(--b) 14%,transparent));
+  border:1px solid color-mix(in srgb,var(--a) 48%,transparent);
+  box-shadow:0 5px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.45),box-shadow .25s ease,background .25s ease}
+#skills .chip::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;
+  background:linear-gradient(145deg,var(--a),var(--b));
+  box-shadow:0 0 9px color-mix(in srgb,var(--a) 85%,transparent)}
+#skills .chip::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 68%);
+  transform:translateX(-130%);transition:transform .65s ease}
+#skills .chip:hover{transform:translateY(-3px) rotate(-1.2deg) scale(1.05);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--a) 34%,transparent),color-mix(in srgb,var(--b) 26%,transparent));
+  box-shadow:0 10px 22px rgba(0,0,0,.45),0 8px 20px color-mix(in srgb,var(--a) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.22)}
+#skills .chip:hover::after{transform:translateX(130%)}
+#skills .design-note{color:#fff;transform:translateZ(26px);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--a) 30%,transparent),color-mix(in srgb,var(--b) 30%,transparent));
+  border:1px solid color-mix(in srgb,var(--b) 60%,transparent);
+  box-shadow:0 8px 20px rgba(0,0,0,.42),0 8px 22px color-mix(in srgb,var(--b) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* Fill the desktop grid: Tools spans the gap beside Databases */
+@media(min-width:861px){#skills .skill-group:nth-child(5){grid-column:span 2}}
+@media(max-width:540px){
+  #skills .skill-group{padding:22px 20px 26px}
+  #skills .skill-ico{width:48px;height:48px;border-radius:13px}
+  #skills .skill-ico svg{width:22px;height:22px}
+  #skills .skill-group h3{font-size:17px}
+  #skills .chip{padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #skills .skill-group,#skills .skill-group::before,#skills .skill-ico,
+  #skills .skills-sec::before,#skills .skills-sec::after,#skills .section-head h2 em{animation:none}
+  #skills .skill-ico,#skills .skill-group h3,#skills .skill-group p,
+  #skills .chips,#skills .design-note{transform:none}
+}
 </style>
 </head>
 <body>
